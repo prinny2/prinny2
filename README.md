@@ -1,7 +1,7 @@
 ## Vinícius Freire
 
-Full-stack engineer, mostly Python and TypeScript. Belém, Brazil (UTC-3).
-Open to founding or early engineering roles, remote, as a contractor.
+AI engineer · Python, data systems and applied AI. Belém, Brazil (UTC-3).
+Open to remote contract work.
 
 [Portfolio](https://prinny2.github.io) · [LinkedIn](https://www.linkedin.com/in/viniciuspaesfreire/) · [Resume (PDF)](https://prinny2.github.io/vinicius-freire-resume.pdf) · vpaes.freire02@gmail.com
 
@@ -40,4 +40,4 @@ Lead qualification for solar installers: a rules engine that returns `accept`, `
 
 ### Em português
 
-Desenvolvedor full-stack em Belém (PA), Python e TypeScript. Em 2026 construí sozinho a ResonAnza (mapa de calor e água doce nas bacias sedimentares, a partir de 31 mil poços da ANP e 80 mil do SIAGAS, que roda sozinho num Mac), o LeadBellus (SaaS no ar com Stripe, ainda sem receita) e o lead-intelligence (open source). Disponível para vagas remotas, PJ.
+Engenheiro de IA e dados em Belém (PA). Em 2026 construí sozinho a ResonAnza (plataforma de inteligência do subsolo a partir de dados públicos da ANP e SIAGAS), o LeadBellus (SaaS no ar com Stripe) e o lead-intelligence (open source). Disponível para contratos remotos PJ.
