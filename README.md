@@ -11,8 +11,22 @@ In 2026 I built and ran three products on my own, from the data pipeline to bill
 
 ### Projects
 
-**ResonAnza** · Python, FastAPI, SQLAlchemy, Postgres, SwiftUI, React · [resonanza.com.br](https://resonanza.com.br) · code private; architecture and a tested Horner module in [resonanza-architecture](https://github.com/prinny2/resonanza-architecture)
-A map of Brazil's sedimentary basins with two layers, subsurface heat and fresh groundwater, built from the same public wells: **31,348 petroleum wells** from the oil regulator (ANP) and **156,000 water wells** from the national groundwater registry (SIAGAS). Claude reads scanned well reports, dedicated parsers read AGP files and LAS/DLIS well logs, and every number is labeled measured or modeled and keeps its source. A Gaussian-process model maps the probability of fresh water with a bias per data source, and a blind test scores it against lab samples (Brier), leaving out any fold with no lab reference. It runs unattended: five launchd services download the national log archive (in parallel with a Colab worker), OCR the reports, rerun the blind tests and rebuild the map every 30 minutes, with crash-safe state and health checks. Native SwiftUI app with a 3D satellite map, a phone dashboard, and a local LLM (Ollama) that answers from the project's knowledge file. FastAPI, Typer CLI, Postgres on Cloud Run, PDF/GeoJSON/KML exports. **637 pytest tests** with ruff in CI. Two fronts: **Intelligence** (water-risk mapping and aquifer monitoring from measured public data, open to pilots) and **Deep** (reading water at depth from oil-well logs: research in validation, not offered as a product). Base in production since late November 2026; study stage, no paying customers.
+**ResonAnza** · Python, FastAPI, scikit-learn, SwiftUI, Apple Vision, Ollama · [resonanza.com.br](https://resonanza.com.br) · code private; architecture and a tested Horner module in [resonanza-architecture](https://github.com/prinny2/resonanza-architecture)
+An AI geoscience platform that turns decades of public oil-exploration records into groundwater maps near Brazil's onshore oil fields. Orquestra is the machine that does the reading.
+
+- **Data (08/12/2026):** 52,564 documents from the oil regulator's (ANP) well folders, covering 17,695 wells, read by OCR; 20,521 well-log files; 156,075 water wells from the national groundwater registry (SIAGAS), 138,990 of them with salinity; 24 onshore basins.
+- **Açu aquifer map, Potiguar basin:** top, base and thickness on a 1-km grid, from formation tops in 451 oil wells. Blind test with 15-km spatial blocks: 24 m median error on the top. Against published studies the base and thickness are off by about 84 m, reported as is. The 90% intervals were calibrated to about 89% coverage, and the map ranks where the next measurement would cut uncertainty most.
+- **Well integrity, as a documentation gap:** about 7,600 oil wells go deeper than the Açu top, and the scanned records document casing below the aquifer for only 63. That is a gap in the records, not evidence of contamination.
+- **Geothermal gradients:** 4,236 wells, about 26–29 °C/km in the main basins, replacing an old verdict that rested on 5–12 wells.
+- **In progress:** a hydrochemical base built from formation-test water analyses in about 1,700 wells.
+- **Negative result, kept on the record:** salinity read from well logs does not yet beat depth alone.
+- **The machine:** runs unattended on a Mac. OCR with Apple Vision, a local LLM (qwen3:8b) behind code guards, blind tests, an uncertainty label on every number (measured, estimated or inferred), a deploy that updates itself after each merge, an encrypted daily backup and a phone panel.
+
+Study stage, no paying customers yet.
+
+<img src="assets/mapa-acu-2026-12-08.png" alt="Açu aquifer, Potiguar basin: depth to top, thickness and 90% uncertainty on a 1-km grid, with the 451 wells that have a formation top" width="100%">
+
+*Açu aquifer on a 1-km grid, 08/12/2026: depth to top, thickness, and uncertainty of the top (labels in Portuguese).*
 
 **[LeadBellus](https://github.com/prinny2/leadvitta-app)** · Next.js 16, React 19, TypeScript, Firestore, Stripe · [leadbellus.com.br](https://www.leadbellus.com.br)
 WhatsApp sales replies for aesthetic clinics, written by AI. LLM fallback chain across OpenAI, Claude and Gemini with timeouts and retries, then compliance checks on every reply (no guaranteed results, diagnoses, or prices and policies the model made up). Stripe subscriptions in live mode with idempotent webhooks, WhatsApp through Meta's Cloud API and Z-API. Runs in Docker behind Caddy, deployed by GitHub Actions on every push to main. **400+ Vitest tests** with every network call mocked. Live, pre-revenue.
@@ -31,8 +45,8 @@ Lead qualification for solar installers: a rules engine that returns `accept`, `
 | Languages | Python, TypeScript, JavaScript, SQL |
 | Backend | FastAPI, SQLAlchemy, Typer, Node.js |
 | Frontend | React, Next.js, Tailwind, SwiftUI |
-| Data | PostgreSQL, SQLite, Firestore, pandas, NumPy |
-| AI | OpenAI, Anthropic and Gemini APIs, Ollama; Claude Code and Codex daily |
+| Data | PostgreSQL, SQLite, Firestore, pandas, NumPy, scikit-learn (Gaussian processes, gradient boosting) |
+| AI | OpenAI, Anthropic and Gemini APIs, Ollama (local LLMs), Apple Vision OCR; Claude Code and Codex daily |
 | Cloud and ops | AWS (EC2, Lightsail), Google Cloud Run, Firebase, Docker Compose, Caddy, GitHub Actions |
 | Testing | pytest, Vitest, ruff |
 
@@ -40,4 +54,4 @@ Lead qualification for solar installers: a rules engine that returns `accept`, `
 
 ### Em português
 
-Engenheiro de IA e dados em Belém (PA). Em 2026 construí sozinho a ResonAnza (plataforma de inteligência do subsolo a partir de dados públicos da ANP e SIAGAS), o LeadBellus (SaaS no ar com Stripe) e o lead-intelligence (open source). Disponível para contratos remotos PJ.
+Engenheiro de IA e dados em Belém (PA). Em 2026 construí sozinho a ResonAnza (plataforma de IA em geociência que transforma décadas de registros públicos da exploração de petróleo, da ANP, e os poços d'água do SIAGAS em mapas de água subterrânea perto dos campos de petróleo em terra; primeiro resultado: o mapa do aquífero Açu na Bacia Potiguar), o LeadBellus (SaaS no ar com Stripe) e o lead-intelligence (open source). Disponível para contratos remotos PJ.
