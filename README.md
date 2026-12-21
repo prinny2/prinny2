@@ -11,10 +11,10 @@ I build AI systems where accuracy and traceability matter: scanned documents tur
 
 ### Engineering highlights
 
-- **Grounded answers.** A local LLM answers only from a fact pack built by code. A verifier rejects any number or citation that is not in the pack, and on failure the deterministic answer is shown. On a 30-case evaluation (answerable, unanswerable, adversarial): 0.967 faithfulness, 0 wrong abstentions, adversarial cases resisted 0.75 by the LLM alone and 1.00 in the final answer. [Design notes](https://github.com/prinny2/resonanza-architecture/blob/main/docs/grounded-answers.md)
+- **Grounded answers.** A local LLM answers only from a fact pack built by code. A verifier rejects any number or citation that is not in the pack, and on failure the deterministic answer is shown. On a 30-case evaluation (answerable, unanswerable, adversarial): 29 of 30 model answers passed the verifier, 26 of 30 final answers were correct, no answerable question was refused, and all 4 adversarial cases were handled in the final answer.75 by the LLM alone and 1.00 in the final answer. [Design notes](https://github.com/prinny2/resonanza-architecture/blob/main/docs/grounded-answers.md)
 - **Documents at scale.** OCR of about 52,700 scanned PDFs (one text file each) from about 17,900 well folders (Apple Vision in Swift, Tesseract fallback on Linux). Extraction into Pydantic schemas with JSON Schema output. Every value keeps its file, page and source excerpt.
 - **Measure before paying.** On doubtful digits, Azure Document Intelligence read 64% correctly against 31% for Apple Vision, so only those pages went to the paid tier: 2,702 pages for US$26. Claude vision through the Batches API: 471 requests, 0 errors, 377 corrections accepted because they matched totals printed on the report.
-- **Fine-tuning with a frozen test set.** LoRA on Qwen3-4B (MLX), with labels from the reports' own arithmetic and a test set split by well and frozen with SHA-256. Against the base model, accuracy went from 0.37 to 0.68 and invented numbers from 214 to 32. On raw page text the gain is small (0.17 to 0.24), and I report it that way.
+- **Fine-tuning with a frozen test set.** LoRA on Qwen3-4B (MLX), with labels from the reports' own arithmetic and a test set split by well and frozen with SHA-256. Against the qwen3:8b model it replaced, accuracy went from 0.37 to 0.68 and invented numbers from 214 to 32. On raw page text the gain is small (0.17 to 0.24), and I report it that way.
 - **LLMs in a product.** A provider chain (OpenAI, then Claude, then Gemini) with timeouts, retry, JSON output and prompt caching. Every reply passes a deny-list and an unsourced-fact check before a person sends it.
 - **Cost control.** A router sends background jobs to Claude, Codex, local models or a GPU VM, with a monthly USD cap and provider back-off on quota errors. 1,544 calls logged, metadata only.
 - **Tests, as counted in the code (not a pass rate):** 1,200+ pytest functions in ResonAnza and Orquestra; 581 Vitest cases in LeadBellus, 185 of them on the AI layer; 249 pytest tests in lead-intelligence; 180 in Iara.
@@ -27,7 +27,7 @@ I build AI systems where accuracy and traceability matter: scanned documents tur
 ResonAnza is a geoscience data platform that turns decades of public oil-exploration records into sourced groundwater data near Brazil's onshore oil fields. Orquestra is the processing system I built for it.
 
 - **Document pipeline.** The oil regulator's (ANP) well files are scanned PDFs from the 1970s to the 1990s, fixed-width sheets and LAS logs. OCR, parsers and Claude extraction (Files API, retries by error type, a cache keyed by document, prompt and model) turn them into validated records.
-- **"Explain this result."** Retrieval is by ID, not by similarity: each question names one object (a well, a sample, a map cell), and an exact lookup returns its full evidence. OCR text enters the pack marked as data, never as instructions. This reduces the risk of prompt injection through scanned documents; it does not remove it.
+- **"Explain this result."** Retrieval is by ID, not by similarity: each question names one object (a well, a sample, a map cell), and an exact lookup returns its full evidence. Raw OCR text enters the pack labeled as untrusted data, and no number from it may appear in an answer. This reduces the risk of prompt injection through scanned documents; it does not remove it.
 - **Uncertainty on every number.** Each value is labeled measured, estimated or inferred. Maps are tested with spatially blocked cross-validation, models with frozen test sets.
 - **Runs unattended on a Mac.** A local LLM (qwen3:8b on Ollama) behind code guards, a deploy that tests each commit in an isolated worktree before updating itself, an encrypted daily backup and a phone panel. GitHub Actions CI with ruff, coverage and CLI smoke tests. About 97,000 lines of Python across the two repositories.
 - **Stack:** Python, FastAPI, SQLAlchemy, Typer, Swift (Apple Vision), Ollama, Claude API, MLX, scikit-learn, SwiftUI, pytest
@@ -95,8 +95,8 @@ AI-written WhatsApp sales replies for aesthetic clinics, reviewed and sent by cl
 
 Most of my 2026 code (about 1,580 commits) is co-written with AI coding agents. I design the architecture, write the evaluation sets, and review and test every change before it merges. I can walk through any file by hand.
 
-- Claude Code plans, writes tests first, reviews and merges. Codex implements in isolated git worktrees. Grok and Copilot review the diffs, and an automated Claude review runs on every pull request.
-- CLAUDE.md and AGENTS.md in each repository set the rules the agents follow.
+- Claude Code plans, runs the tests and prepares merges that I review. Codex implements in isolated git worktrees. Grok and Copilot review the diffs, and an automated Claude review runs on Orquestra's pull requests.
+- CLAUDE.md and AGENTS.md in my main repositories set the rules the agents follow.
 - I configure and use third-party MCP servers (chrome-devtools, GitKraken, Vercel) in Claude Code and Codex, and turn them off for headless agents with `--strict-mcp-config`.
 - Not built yet: an MCP server of my own, a vector database, A2A.
 
@@ -109,7 +109,7 @@ Most of my 2026 code (about 1,580 commits) is co-written with AI coding agents. 
 | Languages | Python, TypeScript, JavaScript, Swift, SQL |
 | LLM APIs | Anthropic, OpenAI and Gemini: JSON Schema output from Pydantic, vision, Files and Batches APIs, prompt caching, provider fallback, cost caps |
 | Local models | Ollama, LoRA fine-tuning (MLX), nomic-embed-text embeddings |
-| Grounding and evaluation | Fact packs with citation IDs, post-generation verifiers, abstention; BM25; embedding retrieval for few-shot examples; evaluation sets (faithfulness, abstention, adversarial) |
+| Grounding and evaluation | Fact packs with citation IDs, post-generation verifiers, abstention; BM25; embedding retrieval for few-shot examples; evaluation sets (verifier pass rate, correctness, abstention, adversarial cases) |
 | Documents | Apple Vision OCR, Tesseract, Azure Document Intelligence, LAS and fixed-width parsers |
 | Backend and frontend | FastAPI, SQLAlchemy, Typer, Node.js, React, Next.js, Tailwind, SwiftUI |
 | Data | PostgreSQL, SQLite, Firestore, BigQuery, pandas, NumPy, scikit-learn (Gaussian processes, gradient boosting) |
