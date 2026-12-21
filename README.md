@@ -5,7 +5,7 @@ Belém, Brazil (UTC−3) · open to remote contract work
 
 [Portfolio](https://prinny2.github.io) · [GenAI work](https://prinny2.github.io/genai.html) · [LinkedIn](https://www.linkedin.com/in/viniciuspaesfreire/) · [Resume (PDF)](https://prinny2.github.io/vinicius-freire-resume.pdf) · vpaes.freire02@gmail.com
 
-I build AI systems where accuracy and traceability matter: scanned documents turned into sourced, schema-checked data, and answers that cite their evidence or abstain. I use a model where it adds measurable value and keep verification under engineering control. Code checks the output against the source, and an evaluation set decides what ships. Since March 2026 I have worked full time as founder and sole engineer of three products, from the data pipeline to deployment.
+I build AI systems where accuracy and traceability matter: scanned documents turned into sourced, schema-checked data, and answers that cite their evidence or abstain. I use a model where it adds measurable value and keep verification under engineering control. Code checks the output against the source, and an evaluation set decides what ships. Since March 2026 I have worked full time as founder and technical owner of three products, from the data pipeline to deployment.
 
 ---
 
