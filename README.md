@@ -13,11 +13,11 @@ I build AI systems where accuracy and traceability matter: scanned documents tur
 
 - **Grounded answers.** A local LLM answers only from a fact pack built by code. A verifier rejects any number or citation that is not in the pack, and on failure the deterministic answer is shown. On a 30-case evaluation (answerable, unanswerable, adversarial): 29 of 30 model answers passed the verifier, 26 of 30 final answers were correct, no answerable question was refused, and all 4 adversarial cases were handled in the final answer. [Design notes](https://github.com/prinny2/resonanza-architecture/blob/main/docs/grounded-answers.md)
 - **Documents at scale.** OCR of about 52,700 scanned PDFs (one text file each) from about 17,900 well folders (Apple Vision in Swift, Tesseract fallback on Linux). Extraction into Pydantic schemas with JSON Schema output. Every value keeps its file, page and source excerpt.
-- **Measure before paying.** On doubtful digits, Azure Document Intelligence read 64% correctly against 31% for Apple Vision, so only those pages went to the paid tier: 2,702 pages for US$26. Claude vision through the Batches API: 471 requests, 0 errors, 377 corrections accepted because they matched totals printed on the report.
+- **Measure before paying.** On doubtful digits, Azure Document Intelligence read 64% correctly against 31% for Apple Vision, so only those pages went to the paid tier: 2,702 pages for US$26. Claude vision through the Batches API: 621 requests, 0 errors; of 729 candidate values, 346 corrections and 31 confirmations accepted because they matched the meq/L value printed on the same line.
 - **Fine-tuning with a frozen test set.** LoRA on Qwen3-4B (MLX), with labels from the reports' own arithmetic and a test set split by well and frozen with SHA-256. Against the qwen3:8b model it replaced, accuracy went from 0.37 to 0.68 and invented numbers from 214 to 32. On raw page text the gain is small (0.17 to 0.24), and I report it that way.
 - **LLMs in a product.** A provider chain (OpenAI, then Claude, then Gemini) with timeouts, retry, JSON output and prompt caching. Every reply passes a deny-list and an unsourced-fact check before a person sends it.
 - **Cost control.** A router sends background jobs to Claude, Codex, local models or a GPU VM, with a monthly USD cap and provider back-off on quota errors. 1,544 calls logged, metadata only.
-- **Tests, as counted in the code (not a pass rate):** 1,200+ pytest functions in ResonAnza and Orquestra; 581 Vitest cases in LeadBellus, 185 of them on the AI layer; 249 pytest tests in lead-intelligence; 180 in Iara.
+- **Tests, as counted in the code (not a pass rate):** 1,200+ pytest functions in ResonAnza and Orquestra; 570+ Vitest cases in LeadBellus, about 180 of them on the AI layer; 249 pytest tests in lead-intelligence; 180 in Iara.
 
 ---
 
@@ -60,7 +60,7 @@ AI-written WhatsApp sales replies for aesthetic clinics, reviewed and sent by cl
 - **Stack:** Next.js 16, React 19, TypeScript, Firestore, Stripe, Docker on AWS EC2 behind Caddy, GitHub Actions deploy over SSH with health check and rollback, Vitest. Ran live with Stripe billing; paused in December 2026, pre-revenue.
 
 **Source-verified study engine** · personal project, code private
-- 1,664 questions from 30 real public-service exams across 574 topics.
+- 1,664 questions from 30 real public-service exams classified into 278 topics.
 - A generated question must quote statute text that a checker finds word for word in the official source.
 - Three independent LLM reviewers (source, hostile appeal, blind solve), then a corrector and a skeptic. One logged batch of 234: 203 approved, 27 corrected, 4 discarded.
 - A study assistant with hand-written BM25 retrieval over 874 notes: the top passages go to Claude, the answer links the notes it used, and if the model fails the note extract is shown instead.
@@ -72,7 +72,7 @@ AI-written WhatsApp sales replies for aesthetic clinics, reviewed and sent by cl
 - 180 tests.
 - **Stack:** TypeScript, Node.js, Ollama
 
-**[lead-intelligence](https://github.com/prinny2/lead-intelligence)** · open source
+**[lead-intelligence](https://github.com/prinny2/lead-intelligence)** · public repository
 - Lead qualification for solar installers: a rules engine that returns `accept`, `review` or `reject` with a list of reasons you can audit.
 - The core has no external dependencies: clone and run in under a minute.
 - A FastAPI service adds LLM scoring (Gemini, then Claude) and an RD Station webhook, and deploys to Cloud Run through Workload Identity Federation.
@@ -123,4 +123,4 @@ Most of my 2026 code (about 1,580 commits) is co-written with AI coding agents. 
 
 ### Em português
 
-Engenheiro de GenAI em Belém (PA): sistemas com LLM, leitura de documentos e avaliações, em Python. Desde março de 2026 trabalho em tempo integral como fundador e único engenheiro de três produtos. A ResonAnza é uma plataforma de dados de geociência, e o Orquestra é o sistema que lê os registros públicos da ANP e do SIAGAS. O primeiro resultado é o mapa do aquífero Açu na Bacia Potiguar (fase de estudo, sem clientes pagantes). O LeadBellus escreve com IA respostas de venda por WhatsApp e confere cada resposta antes do envio (pausado, sem receita). O lead-intelligence é open source. A maior parte do código é escrita em par com agentes de IA; eu desenho a arquitetura, reviso e testo. Disponível para contratos remotos (PJ).
+Engenheiro de GenAI em Belém (PA): sistemas com LLM, leitura de documentos e avaliações, em Python. Desde março de 2026 trabalho em tempo integral como fundador e responsável técnico de três produtos. A ResonAnza é uma plataforma de dados de geociência, e o Orquestra é o sistema que lê os registros públicos da ANP e do SIAGAS. O primeiro resultado é o mapa do aquífero Açu na Bacia Potiguar (fase de estudo, sem clientes pagantes). O LeadBellus escreve com IA respostas de venda por WhatsApp e confere cada resposta antes do envio (pausado, sem receita). O lead-intelligence é um repositório público. A maior parte do código é escrita em par com agentes de IA; eu desenho a arquitetura, reviso e testo. Disponível para contratos remotos (PJ).
