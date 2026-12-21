@@ -1,11 +1,24 @@
 ## Vinícius Freire
 
-AI engineer · Python, data systems and applied AI. Belém, Brazil (UTC-3).
+GenAI engineer · LLM systems, document intelligence and evaluations · Python. Belém, Brazil (UTC-3).
 Open to remote contract work.
 
-[Portfolio](https://prinny2.github.io) · [LinkedIn](https://www.linkedin.com/in/viniciuspaesfreire/) · [Resume (PDF)](https://prinny2.github.io/vinicius-freire-resume.pdf) · vpaes.freire02@gmail.com
+[Portfolio](https://prinny2.github.io) · [GenAI work](https://prinny2.github.io/genai.html) · [LinkedIn](https://www.linkedin.com/in/viniciuspaesfreire/) · [Resume (PDF)](https://prinny2.github.io/vinicius-freire-resume.pdf) · vpaes.freire02@gmail.com
 
-In 2026 I built and ran three products on my own, from the data pipeline to billing and deploy.
+I build LLM systems that have to be right. In 2026 I built and ran three products on my own, from the data pipeline to billing and deploy, directing AI coding agents (Claude Code, Codex) through reviewed pull requests.
+
+---
+
+### LLM systems, in one screen
+
+| System | What the model does | What checks it | Result |
+|---|---|---|---|
+| **Grounded answers** (Orquestra) | A local LLM explains a result from a fact pack built by code | Every number and citation must be in the pack; otherwise it abstains or falls back to the deterministic answer | 30-case eval: 0.967 faithfulness, 0 wrong abstentions, every adversarial case handled in the final answer · [design](https://github.com/prinny2/resonanza-architecture/blob/main/docs/grounded-answers.md) |
+| **Document reading** (Orquestra) | OCR of ~52k scanned reports; Claude vision and a LoRA-tuned Qwen3-4B read the hard tables | Totals printed on the report; a test set frozen with SHA-256 | Accuracy 0.37 → 0.68, invented numbers 214 → 32 against the base model |
+| **Sales replies** (LeadBellus) | OpenAI → Claude → Gemini write WhatsApp replies | A deny-list and an unsourced-fact detector, then one rewrite, then safe text | 185 test cases on the AI layer |
+| **Exam engine** (personal) | Models write and review questions | Every quoted statute is matched word for word in the source; three blind LLM reviewers | One batch of 234: 203 approved, 27 corrected, 4 discarded |
+
+Architecture, decisions and limits: [prinny2.github.io/genai.html](https://prinny2.github.io/genai.html).
 
 ---
 
@@ -46,7 +59,7 @@ Lead qualification for solar installers: a rules engine that returns `accept`, `
 | Backend | FastAPI, SQLAlchemy, Typer, Node.js |
 | Frontend | React, Next.js, Tailwind, SwiftUI |
 | Data | PostgreSQL, SQLite, Firestore, pandas, NumPy, scikit-learn (Gaussian processes, gradient boosting) |
-| AI | OpenAI, Anthropic and Gemini APIs, Ollama (local LLMs), Apple Vision OCR; Claude Code and Codex daily |
+| AI | OpenAI, Anthropic and Gemini APIs (structured output, vision, Batches, prompt caching), Ollama, LoRA fine-tuning (MLX), Apple Vision OCR, Azure Document Intelligence; Claude Code and Codex daily |
 | Cloud and ops | AWS (EC2, Lightsail), Google Cloud Run, Firebase, Docker Compose, Caddy, GitHub Actions |
 | Testing | pytest, Vitest, ruff |
 
