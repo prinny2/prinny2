@@ -12,7 +12,7 @@ I build AI systems where accuracy and traceability matter: scanned documents tur
 ### Engineering highlights
 
 - **Grounded answers.** A local LLM answers only from a fact pack built by code. A verifier rejects any number or citation that is not in the pack, and on failure the deterministic answer is shown. On a 30-case evaluation (answerable, unanswerable, adversarial): 29 of 30 model answers passed the verifier, 26 of 30 final answers were correct, no answerable question was refused, and all 4 adversarial cases were handled in the final answer. [Design notes](https://github.com/prinny2/resonanza-architecture/blob/main/docs/grounded-answers.md)
-- **Documents at scale.** OCR of about 52,700 scanned PDFs (one text file each) from about 17,900 well folders (Apple Vision in Swift, Tesseract fallback on Linux). Extraction into Pydantic schemas with JSON Schema output. Every value extracted from the scans keeps its file, page and source excerpt.
+- **Documents at scale.** About 52,700 PDFs processed from about 17,700 well folders, with OCR (Apple Vision, in Swift) on the 19,900 or so that are scans: more than 1.2 million pages. Extracted water analyses, formation tops and temperatures keep their file, page and source excerpt.
 - **Measure before paying.** A small trial on doubtful digits favored Azure Document Intelligence over Apple Vision (64% against 31%), so only those pages went to the paid tier: 2,702 pages for US$26. On that full run the margin was smaller: 54% against 32%. Claude vision through the Batches API: 621 requests, 0 errors; of 729 candidate values, 377 were accepted. The meq/L value printed on the same line validated 360 of them (346 corrections, 14 confirmations); the other 17 are confirmations with no printed meq/L to check. The remaining 352 are queued for human review.
 - **Fine-tuning with a frozen test set.** LoRA on Qwen3-4B (MLX), with labels from the reports' own arithmetic and a test set split by well and frozen with SHA-256. Against the qwen3:8b model it replaced, accuracy went from 0.37 to 0.68 and invented numbers from 214 to 32 (85% fewer). On raw page text the gain is small (0.17 to 0.24), and I report it that way.
 - **LLMs in a product.** A provider chain (OpenAI, then Claude, then Gemini) with timeouts, retry, JSON output and prompt caching. Every reply passes a deny-list and an unsourced-fact check before a person sends it.
@@ -26,7 +26,7 @@ I build AI systems where accuracy and traceability matter: scanned documents tur
 **Orquestra / ResonAnza** · [resonanza.com.br](https://resonanza.com.br) · code private; architecture and a tested Horner module in [resonanza-architecture](https://github.com/prinny2/resonanza-architecture)
 ResonAnza is a geoscience data platform that turns decades of public oil-exploration records into sourced groundwater data near Brazil's onshore oil fields. Orquestra is the processing system I built for it.
 
-- **Document pipeline.** The oil regulator's (ANP) well files are scanned PDFs from the 1970s to the 1990s, fixed-width sheets and LAS logs. OCR, parsers and Claude extraction (Files API, retries by error type, a cache keyed by document, prompt and model) turn them into validated records.
+- **Document pipeline.** The oil regulator's (ANP) well files are PDFs (many of them scans from the 1970s to the 1990s), fixed-width sheets and digital logs. OCR and parsers turn them into structured records. A Claude extraction step (Files API, retries by error type, a cache keyed by document, prompt and model) is built and tested.
 - **"Explain this result."** Retrieval is by ID, not by similarity: each question names one object (a well, a sample, a map cell), and an exact lookup returns its full evidence. Raw OCR text enters the pack labeled as untrusted data, and no number from it may appear in an answer. This reduces the risk of prompt injection through scanned documents; it does not remove it.
 - **Uncertainty on every number.** Each value is labeled measured, estimated or inferred. Maps are tested with spatially blocked cross-validation, models with frozen test sets.
 - **Runs unattended on a Mac.** A local LLM (qwen3:8b on Ollama) behind code guards, a deploy that tests each commit in an isolated worktree before updating itself, an encrypted daily backup and a phone panel. GitHub Actions CI with ruff, coverage and CLI smoke tests. About 97,000 lines of Python across the two repositories.
@@ -35,7 +35,7 @@ ResonAnza is a geoscience data platform that turns decades of public oil-explora
 <details>
 <summary><b>The geoscience results so far</b></summary>
 
-- **Data (16/12/2026):** 52,752 documents from the ANP's well folders, read by OCR; 20,521 well-log files; 157,282 water wells from the national groundwater registry (SIAGAS); 24 onshore basins. (An earlier snapshot of 08/12/2026 listed 52,564 ANP documents covering 17,695 wells and 156,075 SIAGAS wells.)
+- **Data (16/12/2026):** 52,752 documents from the ANP's well folders, about 19,900 of them read by OCR; 20,521 well-log files; 157,282 water wells from the national groundwater registry (SIAGAS); 24 onshore basins. (An earlier snapshot of 08/12/2026 listed 52,564 ANP documents covering 17,695 wells and 156,075 SIAGAS wells.)
 - **Açu aquifer map, Potiguar basin:** top, base and thickness on a 1-km grid, from formation tops in 451 oil wells. Spatial cross-validation with 15-km blocks: 24 m median error on the top within about 10 km of a well, larger farther out. Against published studies the base and thickness are off by about 84 m, reported as is. The 90% intervals were calibrated and covered 88.5% of wells, and the map ranks where the next measurement would cut uncertainty most.
 - **Well integrity, as a documentation gap:** in 447 wells the file records the Açu top; only 67 also document casing below that point. Cement covering the top is documented in 2. This is a gap in the public records, not evidence of contamination. (Corrected 15 Dec 2026 from an earlier figure of ~63 of ~7,600.)
 - **Geothermal gradients:** bottom-hole temperatures read from 4,236 wells; 2,910 remained after quality control, giving about 26–29 °C/km in the main basins (preliminary). This replaces an old verdict that rested on 5–12 wells.
@@ -60,7 +60,7 @@ AI-written WhatsApp sales replies for aesthetic clinics, reviewed and sent by cl
 - **Stack:** Next.js 16, React 19, TypeScript, Firestore, Stripe, Docker on AWS EC2 behind Caddy, GitHub Actions deploy over SSH with health check and rollback, Vitest. Ran live with Stripe billing; paused in December 2026, pre-revenue.
 
 **Source-verified study engine** · personal project, code private
-- 1,664 questions from 30 real public-service exams classified into 278 topics.
+- 1,664 questions from 30 real public-service exams, most of them mapped to syllabus topics.
 - A generated question must quote statute text that a checker finds word for word in the official source.
 - Three independent LLM reviewers (source, hostile appeal, blind solve), then a corrector and a skeptic. One logged batch of 234: 203 approved, 27 corrected, 4 discarded.
 - A study assistant with hand-written BM25 retrieval over 874 notes: the top passages go to Claude, the answer links the notes it used, and if the model fails the note extract is shown instead.
@@ -75,9 +75,9 @@ AI-written WhatsApp sales replies for aesthetic clinics, reviewed and sent by cl
 **[lead-intelligence](https://github.com/prinny2/lead-intelligence)** · public repository
 - Lead qualification for solar installers: a rules engine that returns `accept`, `review` or `reject` with a list of reasons you can audit.
 - The core has no external dependencies: clone and run in under a minute.
-- A FastAPI service adds LLM scoring (Gemini, then Claude) and an RD Station webhook, and deploys to Cloud Run through Workload Identity Federation.
+- A FastAPI service adds LLM scoring (Gemini, then Claude) and an RD Station webhook.
 - 249 pytest tests.
-- **Stack:** Python, FastAPI, pytest, Google Cloud Run
+- **Stack:** Python, FastAPI, pytest
 
 ---
 
@@ -110,9 +110,9 @@ Most of my 2026 code (about 1,580 commits) is co-written with AI coding agents. 
 | LLM APIs | Anthropic, OpenAI and Gemini: JSON Schema output from Pydantic, vision, Files and Batches APIs, prompt caching, provider fallback, cost caps |
 | Local models | Ollama, LoRA fine-tuning (MLX), nomic-embed-text embeddings |
 | Grounding and evaluation | Fact packs with citation IDs, post-generation verifiers, abstention; BM25; embedding retrieval for few-shot examples; evaluation sets (verifier pass rate, correctness, abstention, adversarial cases) |
-| Documents | Apple Vision OCR, Tesseract, Azure Document Intelligence, LAS and fixed-width parsers |
+| Documents | Apple Vision OCR, Azure Document Intelligence, LAS and fixed-width parsers |
 | Backend and frontend | FastAPI, SQLAlchemy, Typer, Node.js, React, Next.js, Tailwind, SwiftUI |
-| Data | PostgreSQL, SQLite, Firestore, BigQuery, pandas, NumPy, scikit-learn (Gaussian processes, gradient boosting) |
+| Data | PostgreSQL, SQLite, Firestore, pandas, NumPy, scikit-learn (Gaussian processes, gradient boosting) |
 | Cloud and ops | AWS (EC2, Lightsail), Google Cloud Run, Firebase, Docker, Caddy, GitHub Actions |
 | Testing | pytest, Vitest, ruff |
 | AI-assisted development | Claude Code, Codex, MCP servers (as a user) |
