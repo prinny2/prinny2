@@ -1,9 +1,9 @@
 ## Vinícius Freire
 
-**GenAI engineering · LLM systems, document intelligence and evaluations · Python**
+**Applied AI engineer · document intelligence, OCR and legacy data · Python**
 Belém, Brazil (UTC−3) · open to remote contract work
 
-[Portfolio](https://prinny2.github.io) · [GenAI work](https://prinny2.github.io/genai.html) · [LinkedIn](https://www.linkedin.com/in/viniciuspaesfreire/) · [Resume (PDF)](https://prinny2.github.io/vinicius-freire-resume.pdf) · vpaes.freire02@gmail.com
+[Portfolio](https://prinny2.github.io) · [Lab: a real correction, step by step](https://prinny2.github.io/lab.html) · [GenAI work](https://prinny2.github.io/genai.html) · [LinkedIn](https://www.linkedin.com/in/viniciuspaesfreire/) · [Resume (PDF)](https://prinny2.github.io/vinicius-freire-resume.pdf) · vpaes.freire02@gmail.com
 
 I build AI systems where accuracy and traceability matter: scanned documents turned into sourced, schema-checked data, and answers that cite their evidence or abstain. I use a model where it adds measurable value and keep verification under engineering control. Code checks the output against the source, and an evaluation set decides what ships. Since March 2026 I have worked full time as founder and technical owner of three products, from the data pipeline to deployment.
 
@@ -12,9 +12,9 @@ I build AI systems where accuracy and traceability matter: scanned documents tur
 ### Engineering highlights
 
 - **Grounded answers.** A local LLM answers only from a fact pack built by code. A verifier rejects any number or citation that is not in the pack, and on failure the deterministic answer is shown. On a 30-case evaluation (answerable, unanswerable, adversarial): 29 of 30 model answers passed the verifier, 26 of 30 final answers were correct, no answerable question was refused, and all 4 adversarial cases were handled in the final answer. [Design notes](https://github.com/prinny2/resonanza-architecture/blob/main/docs/grounded-answers.md)
-- **Documents at scale.** OCR of about 52,700 scanned PDFs (one text file each) from about 17,900 well folders (Apple Vision in Swift, Tesseract fallback on Linux). Extraction into Pydantic schemas with JSON Schema output. Every value keeps its file, page and source excerpt.
-- **Measure before paying.** On doubtful digits, Azure Document Intelligence read 64% correctly against 31% for Apple Vision, so only those pages went to the paid tier: 2,702 pages for US$26. Claude vision through the Batches API: 621 requests, 0 errors; of 729 candidate values, 346 corrections and 31 confirmations accepted because they matched the meq/L value printed on the same line.
-- **Fine-tuning with a frozen test set.** LoRA on Qwen3-4B (MLX), with labels from the reports' own arithmetic and a test set split by well and frozen with SHA-256. Against the qwen3:8b model it replaced, accuracy went from 0.37 to 0.68 and invented numbers from 214 to 32. On raw page text the gain is small (0.17 to 0.24), and I report it that way.
+- **Documents at scale.** OCR of about 52,700 scanned PDFs (one text file each) from about 17,900 well folders (Apple Vision in Swift, Tesseract fallback on Linux). Extraction into Pydantic schemas with JSON Schema output. Every value extracted from the scans keeps its file, page and source excerpt.
+- **Measure before paying.** A small trial on doubtful digits favored Azure Document Intelligence over Apple Vision (64% against 31%), so only those pages went to the paid tier: 2,702 pages for US$26. On that full run the margin was smaller: 54% against 32%. Claude vision through the Batches API: 621 requests, 0 errors; of 729 candidate values, 377 were accepted. The meq/L value printed on the same line validated 360 of them (346 corrections, 14 confirmations); the other 17 are confirmations with no printed meq/L to check. The remaining 352 are queued for human review.
+- **Fine-tuning with a frozen test set.** LoRA on Qwen3-4B (MLX), with labels from the reports' own arithmetic and a test set split by well and frozen with SHA-256. Against the qwen3:8b model it replaced, accuracy went from 0.37 to 0.68 and invented numbers from 214 to 32 (85% fewer). On raw page text the gain is small (0.17 to 0.24), and I report it that way.
 - **LLMs in a product.** A provider chain (OpenAI, then Claude, then Gemini) with timeouts, retry, JSON output and prompt caching. Every reply passes a deny-list and an unsourced-fact check before a person sends it.
 - **Cost control.** A router sends background jobs to Claude, Codex, local models or a GPU VM, with a monthly USD cap and provider back-off on quota errors. 1,544 calls logged, metadata only.
 - **Tests, as counted in the code (not a pass rate):** 1,200+ pytest functions in ResonAnza and Orquestra; 570+ Vitest cases in LeadBellus, about 180 of them on the AI layer; 249 pytest tests in lead-intelligence; 180 in Iara.
@@ -36,10 +36,10 @@ ResonAnza is a geoscience data platform that turns decades of public oil-explora
 <summary><b>The geoscience results so far</b></summary>
 
 - **Data (16/12/2026):** 52,752 documents from the ANP's well folders, read by OCR; 20,521 well-log files; 157,282 water wells from the national groundwater registry (SIAGAS); 24 onshore basins. (An earlier snapshot of 08/12/2026 listed 52,564 ANP documents covering 17,695 wells and 156,075 SIAGAS wells.)
-- **Açu aquifer map, Potiguar basin:** top, base and thickness on a 1-km grid, from formation tops in 451 oil wells. Spatial cross-validation with 15-km blocks: 24 m median error on the top. Against published studies the base and thickness are off by about 84 m, reported as is. The 90% intervals were calibrated to about 89% coverage, and the map ranks where the next measurement would cut uncertainty most.
+- **Açu aquifer map, Potiguar basin:** top, base and thickness on a 1-km grid, from formation tops in 451 oil wells. Spatial cross-validation with 15-km blocks: 24 m median error on the top within about 10 km of a well, larger farther out. Against published studies the base and thickness are off by about 84 m, reported as is. The 90% intervals were calibrated and covered 88.5% of wells, and the map ranks where the next measurement would cut uncertainty most.
 - **Well integrity, as a documentation gap:** in 447 wells the file records the Açu top; only 67 also document casing below that point. Cement covering the top is documented in 2. This is a gap in the public records, not evidence of contamination. (Corrected 15 Dec 2026 from an earlier figure of ~63 of ~7,600.)
 - **Geothermal gradients:** bottom-hole temperatures read from 4,236 wells; 2,910 remained after quality control, giving about 26–29 °C/km in the main basins (preliminary). This replaces an old verdict that rested on 5–12 wells.
-- **In progress:** a hydrochemical base built from formation-test water analyses (about 7,000 reports from ~1,738 wells).
+- **In progress:** a hydrochemical base built from formation-test water analyses (6,983 reports after a re-read on 22 Dec 2026).
 - **Negative result, kept on the record:** salinity read from well logs does not yet beat depth alone.
 
 </details>
@@ -48,7 +48,7 @@ ResonAnza is a geoscience data platform that turns decades of public oil-explora
 
 *Açu aquifer on a 1-km grid: depth to top, thickness, and uncertainty of the top (labels in Portuguese).*
 
-Study stage, no paying customers yet.
+Research stage, pre-revenue.
 
 **[LeadBellus](https://github.com/prinny2/leadvitta-app)** · [leadbellus.com.br](https://www.leadbellus.com.br)
 AI-written WhatsApp sales replies for aesthetic clinics, reviewed and sent by clinic staff.
