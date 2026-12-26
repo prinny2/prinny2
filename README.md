@@ -50,7 +50,7 @@ ResonAnza is a geoscience data platform that turns decades of public oil-explora
 
 Research stage, pre-revenue.
 
-**[LeadBellus](https://github.com/prinny2/leadvitta-app)** · [leadbellus.com.br](https://www.leadbellus.com.br)
+**LeadBellus** · [Try the clinic reply demo (sample data)](https://prinny2.github.io/demos/clinic-replies/) · [Replay a webhook](https://prinny2.github.io/demos/webhook-replay/) · [leadbellus.com.br](https://www.leadbellus.com.br)
 AI-written WhatsApp sales replies for aesthetic clinics, reviewed and sent by clinic staff.
 
 - **LLM layer:** OpenAI, then Claude, then Gemini, with per-call timeouts, retry, JSON output and Anthropic prompt caching.
