@@ -1,7 +1,7 @@
 # Vinícius Freire
 
 **Applied AI Engineer · Python, TypeScript and Swift**  
-Belém, Brazil (UTC−3) · Fluent English and native Portuguese · Open to remote work
+Belém, Brazil (UTC−3) · Fluent English and native Portuguese
 
 I build software that reads scanned records, checks AI answers against their sources and lets people review an agent’s actions before anything changes.
 
@@ -48,6 +48,6 @@ I work with AI coding tools and own the design, evaluation sets, tests and code 
 
 ## Em português
 
-Desenvolvo sistemas de IA aplicada em Belém. Trabalho com documentos digitalizados, APIs e automação de processos. Estou disponível para trabalho remoto no Brasil e no exterior.
+Desenvolvo sistemas de IA aplicada em Belém. Trabalho com documentos digitalizados, APIs e automação de processos.
 
 [Teste a revisão de mensagens do LeadBellus](https://prinny2.github.io/demos/clinic-replies/?utm_source=github) · [Explore o Atlas da Água](https://resonanza.com.br/atlas/docs/?utm_source=github) · [Contato](mailto:vpaes.freire02@gmail.com)
