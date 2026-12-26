@@ -7,7 +7,17 @@ I build software that reads scanned records, checks AI answers against their sou
 
 [Try all 10 demos](https://prinny2.github.io/?utm_source=github#demos) · [Résumé (PDF)](https://prinny2.github.io/vinicius-freire-resume.pdf) · [LinkedIn](https://www.linkedin.com/in/viniciuspaesfreire/) · [Email me](mailto:vpaes.freire02@gmail.com)
 
-## Start with a real document
+## Panorama · What stops when my Mac goes offline?
+
+I built Panorama in Swift and Metal to see which cloud services still depend on my Mac. In this example, the dashboard loads, but the latest document is missing.
+
+[**Trace the missing record**](https://prinny2.github.io/panorama-native.html?utm_source=github) · [**Try the shutdown simulator**](https://prinny2.github.io/panorama.html?utm_source=github)
+
+<a href="https://prinny2.github.io/panorama-native.html?utm_source=github"><img src="https://prinny2.github.io/assets/panorama-trace.jpg" width="660" alt="Panorama graph showing how a reviewed document reaches the dashboard through Sync on the Mac and the cloud API."></a>
+
+*Rendered in the Mac app with fictional services. The browser simulator lets you move jobs to the cloud one at a time.*
+
+## Orquestra · Which OCR reading matches the scan?
 
 [![A 1983 water analysis report. The first OCR reading differs from the corrected value by 100,000 mg/L.](https://prinny2.github.io/assets/cover-ocr.jpg)](https://prinny2.github.io/demos/source-audit/?utm_source=github)
 
@@ -21,8 +31,6 @@ I built Orquestra at ResonAnza to extract data from historical well reports. The
 | [Iara tool approval](https://prinny2.github.io/demos/tool-review/?utm_source=github) | Approve a request and edit a word. Can it still run? | [Agent design](https://prinny2.github.io/genai.html?utm_source=github#agents) |
 | [LeadBellus webhooks](https://prinny2.github.io/demos/webhook-replay/?utm_source=github) | Replay a duplicate and an out-of-order event. | [Working example](https://github.com/prinny2/prinny2.github.io/tree/main/demos/webhook-replay) |
 | [LeadSolar qualification · PT](https://prinny2.github.io/demos/lead-scoring/?utm_source=github) | Why reject a lead with a perfect model score? | [Python and FastAPI](https://github.com/prinny2/lead-intelligence) |
-
-[Simulate a Mac shutdown in Panorama](https://prinny2.github.io/?utm_source=github#panorama) · Toggle the switch to see which services depend on a laptop. The example uses fictional services.
 
 ## Public projects
 
